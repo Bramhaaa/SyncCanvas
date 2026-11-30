@@ -2,8 +2,11 @@
 
 **An offline-first, real-time collaborative whiteboard powered by a custom field-level LWW-Map CRDT and Hybrid Logical Clocks (HLC), proven bit-for-bit identical across TypeScript and Java.**
 
+> **Live Demo:** [synccanvas-ruddy.vercel.app](https://synccanvas-ruddy.vercel.app) · **Perf Harness:** [/bench](https://synccanvas-ruddy.vercel.app/bench) · **Multi-Node Backend Health:** [actuator/health](https://synccanvas-api.centralindia.cloudapp.azure.com/actuator/health)
+
 - Zero third-party CRDT libraries (no Yjs, no Automerge) — every line of `HlcClock`, `LwwMap`, coalesced outbox, gap-detection, and per-board gap-free sequencing is custom-built and verified with shared RFC 8785 JCS SHA-256 test vectors.
 - Built-in **Split-Screen Recruiter Playground** (`User A` + `User B` side-by-side) with **Kill Network** toggles, a 1-click **Conflict Demo**, latency simulator, and a live **CRDT Merge Inspector**.
+- **Verified live multi-node deployment:** `Caddy + 2× Spring Boot 3.5 (Java 21) + Redis 7` on Azure + Neon PostgreSQL 16 + Vercel — sustained **5,191 WS msgs/s** fan-out (`764.7` CRDT ops/s) across **200 concurrent VUs** at ~**360 MiB RAM (9.4%) per node** and **16.8 ms p95 frame time** across 1,000 canvas objects ([loadtest/RESULTS.md](loadtest/RESULTS.md)).
 
 ---
 

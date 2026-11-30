@@ -1,17 +1,23 @@
 # Current Working State
 
 ## Current Feature
-- **Complete P0 + P1 Polish & Hardening Pass finished.** All Weeks 1–6 tasks (`T00`–`T54`) plus full-repo audit remediations (multi-node `BoardStateService` cache sync, `SyncCanvasMetrics` wiring, `CompactionIntegrationTest`, `SyncClient` error retry/`BOARD_NOT_FOUND` handling, ownership-checked CRDT Undo/Redo `T60`, focus-scoped shortcuts, Sticky/Diamond tools, SVG/PNG export, SingleBoard presence + Board-Not-Found UX, Inspector click-to-highlight, and Free Student Deployment Guide) are implemented and verified.
+- **Deployed to Production & Benchmarked.** SyncCanvas is live across the full multi-node stack (`Caddy + 2× Spring Boot 3.5 + Redis 7` on Azure Central India + Neon PostgreSQL 16 in Singapore + Vercel frontend) with real k6 + `/bench` metrics populated in `loadtest/RESULTS.md`, `README.md`, and `docs/demo-script.md`.
+
+## Live URLs
+- **Frontend (Vercel):** `https://synccanvas-ruddy.vercel.app` (account `altbramhabajannavar-6022`)
+- **Backend API/WSS (Azure VM):** `https://synccanvas-api.centralindia.cloudapp.azure.com` (SSH key at `~/.ssh/synccanvas-vm_key.pem`)
+- **Database:** Neon PostgreSQL 16 (`ap-southeast-1`, Singapore)
 
 ## Verification
-- Java: `cd server && ./gradlew check --rerun-tasks` → **BUILD SUCCESSFUL** (all Docker Testcontainers ITs ran and passed against PostgreSQL 16 + Redis 7).
-- TS: `pnpm format:check && pnpm -r lint && pnpm -r typecheck && pnpm -r test && pnpm --filter web build` → **105/105 tests passed** (`90` sync-engine, `15` web) and Next.js production build green.
+- **Live E2E:** `GET /actuator/health` → `{"status":"UP"}`, `POST /api/v1/boards` → `201`, `WSS /ws/boards/{id}` → `WS OPEN OK`, Vercel `/` & `/bench` → `HTTP/2 200`.
+- **Live Benchmarks (`loadtest/RESULTS.md`):** 200 VUs / 5,191 WS msgs/s fan-out / 764.7 CRDT ops/s / ~360 MiB RAM (9.4%) per Java node; `/bench` 1,000-object drag p50 16.7ms / p95 16.8ms, 500-op in-process CRDT sync p99 0.1ms.
+- **Test Suites:** 105/105 TS tests + Next.js production build + full Java/Gradle + Docker Testcontainers ITs.
 
 ## Next Task
-- Owner local review of the finished product, followed by free student deployment using `docs/DEPLOY.md` (Path A: GitHub Student Developer Pack VM + Neon + Vercel, or Path B: Render Free + Neon + Vercel) and recording real benchmark numbers in `loadtest/RESULTS.md`.
+- **SyncCanvas portfolio gate is complete!** Optional polish: rotate Neon DB password (and update `/opt/synccanvas/.env` on the VM), record 90s demo video (`docs/demo-script.md`), or begin Project #3.
 
 ## Blockers
 - None.
 
 ## Branch
-- `main` (clean working tree, pushed to `origin/main`).
+- `main` (synced with `origin/main`, tagged `v1.0.0`).

@@ -17,6 +17,7 @@ coverage/
 server/.gradle/
 server/build/
 server/out/
+server/bin/
 server/.jqwik-database
 *.class
 *.jar
@@ -35,3 +36,10 @@ server/.jqwik-database
 !.vscode/extensions.json
 !.vscode/settings.json
 *.log
+
+
+
+
+*.pem
+.vercel
+.env*

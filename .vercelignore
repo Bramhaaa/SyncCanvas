@@ -1,0 +1,6 @@
+server/
+deploy/
+e2e/
+loadtest/
+.agent/
+*.pem

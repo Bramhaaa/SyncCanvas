@@ -1,7 +1,7 @@
-import { check, sleep } from "k6";
+import { check } from "k6";
 import http from "k6/http";
 import { Counter, Trend } from "k6/metrics";
-import { WebSocket } from "k6/experimental/websockets";
+import { WebSocket } from "k6/websockets";
 
 const API_URL = __ENV.API_URL || "http://localhost:8080";
 const WS_URL = __ENV.WS_URL || "ws://localhost:8080";
@@ -14,6 +14,7 @@ const opsReceived = new Counter("ops_received");
 const wsErrors = new Counter("ws_errors");
 
 export const options = {
+  summaryTrendStats: ["avg", "min", "med", "p(90)", "p(95)", "p(99)", "max"],
   scenarios: {
     collaborative_load: {
       executor: "ramping-vus",
@@ -64,6 +65,27 @@ export default function (data) {
   let counter = 0;
   let presenceInterval = null;
   let pushInterval = null;
+  let closeTimer = null;
+
+  const cleanup = () => {
+    if (presenceInterval !== null) {
+      clearInterval(presenceInterval);
+      presenceInterval = null;
+    }
+    if (pushInterval !== null) {
+      clearInterval(pushInterval);
+      pushInterval = null;
+    }
+    if (closeTimer !== null) {
+      clearTimeout(closeTimer);
+      closeTimer = null;
+    }
+  };
+
+  // Non-blocking session lifetime so the k6 WebSocket event loop processes intervals & messages
+  closeTimer = setTimeout(() => {
+    ws.close();
+  }, 30_000);
 
   ws.addEventListener("open", () => {
     ws.send(JSON.stringify({ type: "SYNC_PULL", lastSyncedSeq: 0 }));
@@ -124,11 +146,6 @@ export default function (data) {
   });
 
   ws.addEventListener("close", () => {
-    if (presenceInterval !== null) clearInterval(presenceInterval);
-    if (pushInterval !== null) clearInterval(pushInterval);
+    cleanup();
   });
-
-  // Keep VU alive during stage
-  sleep(30);
-  ws.close();
 }

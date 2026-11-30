@@ -12,8 +12,8 @@
 
 ---
 
-## Résumé Bullets (fill in measured numbers from `loadtest/RESULTS.md`)
+## Résumé Bullets (measured numbers from `loadtest/RESULTS.md`)
 
 1. **Built** SyncCanvas, an offline-first collaborative whiteboard powered by a custom field-level LWW-Map CRDT and Hybrid Logical Clocks in TypeScript and Java, **achieving** 100% cross-language convergence verified across 29 RFC 8785 JCS SHA-256 golden vectors and 10,000-op property-based chaos simulations.
-2. **Engineered** a horizontally scalable Java 21 / Spring Boot 3 WebSocket sync backend using per-board `FOR UPDATE` gap-free sequencing in PostgreSQL 16, Redis 7 Pub/Sub fan-out, and snapshot compaction, **sustaining** _[X]_ concurrent WebSocket clients at _[Y]_ ms p95 cross-node broadcast latency.
-3. **Designed** a zero-login Split-Screen Recruiter Playground in Next.js 15 / React 19 with IndexedDB outbox coalescing (600 drag ops → 2 frames), simulated network partitions, and per-object `useSyncExternalStore` subscriptions, **maintaining** _[Z]%_ <16.7ms frame times across 1,000 canvas objects.
+2. **Engineered** a horizontally scalable Java 21 / Spring Boot 3 WebSocket sync backend using per-board `FOR UPDATE` gap-free sequencing in PostgreSQL 16, Redis 7 Pub/Sub fan-out, and snapshot compaction, **sustaining** 200 concurrent WebSocket clients and 5,191 WS msgs/s fan-out (765 CRDT ops/s) across 2 load-balanced nodes at ~360 MiB RAM per node.
+3. **Designed** a zero-login Split-Screen Recruiter Playground in Next.js 15 / React 19 with IndexedDB outbox coalescing (600 drag ops → 2 frames), simulated network partitions, and per-object `useSyncExternalStore` subscriptions, **maintaining** 16.8 ms p95 frame times (~60 FPS) across 1,000 canvas objects and 0.1 ms p99 in-process CRDT sync latency.
