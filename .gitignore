@@ -41,5 +41,6 @@ server/.jqwik-database
 
 
 *.pem
+docs/INTERVIEW_GUIDE.md
 .vercel
 .env*
